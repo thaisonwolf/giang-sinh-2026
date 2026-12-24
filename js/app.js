@@ -1,4 +1,4 @@
-import { CONFIG } from "../config.js?v=20261224i";
+import { CONFIG } from "../config.js?v=20261224k";
 import { AudioManager } from "./audio.js";
 import { preRequestCamera, getSharedCameraStream, getLastCameraError } from "./hand-tracker.js?v=20261224j";
 import { mountScene1 } from "./scene1-world.js?v=20261224";

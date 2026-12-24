@@ -40,23 +40,23 @@ export const CONFIG = {
     giftPromptText: "🎁 Mở hộp quà (nhấn E hoặc chạm)",
     pathPhotos: [
       {
-        src: "./pictures/IMG_20250213_191923.jpg",
+        src: "./pictures/2743bf6660dce082b9cd.jpg",
         title: "Cùng Nhau Bước Đi",
         caption: "Con đường tuyết trắng lung linh ánh đèn dẫn lối hai đứa mình tới điều bất ngờ.",
       },
       {
-        src: "./pictures/IMG_20250529_173755%20(1).jpg",
+        src: "./pictures/b335dc282f7cac22f56d.jpg",
         title: "Chiều Tan Trường",
         caption: "Chỉ cần được đứng cạnh em, ngày bình thường nào cũng hóa dịu dàng.",
       },
       {
-        src: "./pictures/IMG_20250512_121637.jpg",
+        src: "./pictures/ffbe84974ec3cd9d94d2.jpg",
         title: "Nhớ cặp má banh bao của bé iu",
         caption: "Chúc nụ cười đáng yêu này luôn luôn rạng rỡ.",
       },
       {
-        src: "./pictures/IMG_20250512_121640.jpg",
-        title: "Nụ Cười Dịu Dàng",
+        src: "./pictures/b84a3505ff517c0f2540.jpg",
+        title: "Chọt má bé iu",
         caption: "Gặp được em là niềm may mắn nhất của anh",
       },
       {
@@ -95,17 +95,17 @@ export const CONFIG = {
     // 6 ảnh treo lấp lánh trên cây thông ở Trang 2
     treePhotos: [
       {
-        src: "./pictures/flippedIMG0002.jpg",
-        title: "Hôn Nhẹ Bàn Tay",
+        src: "./pictures/IMG_20250524_223911.jpg",
+        title: "Nắm tay em thật chặt",
         caption: "Từng khoảnh khắc ngọt ngào bên bé iu anh đều muốn giữ mãi.",
       },
       {
-        src: "./pictures/flippedIMG0004.jpg",
+        src: "./pictures/without-qr-merged-image-1752478203591.png",
         title: "Cặp Đôi Siêu Ngầu",
         caption: "Mong bé iu mỗi ngày đều bình an, vui vẻ và thật nhiều tiếng cười.",
       },
       {
-        src: "./pictures/flippedIMG0006.jpg",
+        src: "./pictures/ffbe84974ec3cd9d94d2.jpg",
         title: "Siêu cấp đáng iu",
         caption: "Mỗi bông tuyết rơi là một lời chúc ngọt ngào anh gửi tới em.",
       },
@@ -115,13 +115,13 @@ export const CONFIG = {
         caption: "Đêm an lành, ấm áp và ngập tràn hạnh phúc bên bé.",
       },
       {
-        src: "./pictures/IMG_20250512_121631.jpg",
-        title: "Chọt Má",
+        src: "./pictures/b2a4b6317b65f83ba174.jpg",
+        title: "Slayy",
         caption: "Yêu em lắm đí!",
       },
       {
-        src: "./pictures/IMG_20250524_224116.jpg",
-        title: "Tựa Vai",
+        src: "./pictures/09822571ee256d7b3434.jpg",
+        title: "Cục cítt",
         caption: "Tất cả điều dịu dàng nhất anh đều muốn gói gọn tặng em.",
       },
     ],
@@ -222,21 +222,21 @@ export const CONFIG = {
       },
       {
         src: "./pictures/IMG_20250526_114308.jpg",
-        title: "Thanh Xuân Bên Em",
+        title: "Thanh Xuân Có Em",
         caption: "Nắm chặt tay em đi qua những ngày thanh xuân 🤍",
       },
       {
-        src: "./pictures/flippedIMG0005.jpg",
+        src: "./pictures/e511c4400a14894ad005.jpg",
         title: "Ánh Nhìn Dịu Dàng",
         caption: "Cảm ơn bé đã luôn bên anh ❤️",
       },
       {
-        src: "./pictures/IMG_20250512_121643.jpg",
-        title: "Cười Thật Tươi Nha",
+        src: "./pictures/9595fe5222e8a2b6fbf9 (1).jpg",
+        title: "Thanh xuân bên em",
         caption: "Chỉ cần ở cạnh em, anh không còn muộn phiền ⛄",
       },
       {
-        src: "./pictures/IMG_20250512_121632.jpg",
+        src: "./pictures/IMG_20250525_114913.jpg",
         title: "Chu Môi Đáng Yêu",
         caption: "Giáng Sinh an lành nhé bé đáng yêu 🎁",
       },
