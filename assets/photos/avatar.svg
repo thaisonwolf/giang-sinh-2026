@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="750" viewBox="0 0 600 750">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#132042"/>
+      <stop offset="100%" stop-color="#263f73"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="42%" r="50%">
+      <stop offset="0%" stop-color="#ffd27d" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#ffd27d" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="750" fill="url(#bg)"/>
+  <rect width="600" height="750" fill="url(#glow)"/>
+  <g opacity="0.85" fill="#ffffff">
+    <circle cx="84" cy="90" r="3"/>
+    <circle cx="168" cy="60" r="2"/>
+    <circle cx="432" cy="75" r="2.5"/>
+    <circle cx="516" cy="120" r="3.5"/>
+    <circle cx="108" cy="187" r="2"/>
+    <circle cx="491" cy="210" r="2.2"/>
+    <circle cx="300" cy="52" r="2.8"/>
+  </g>
+  
+  <ellipse cx="300" cy="545" rx="240" ry="55" fill="#eef6ff"/>
+  <circle cx="485" cy="125" r="46" fill="#fff3c4" opacity="0.92"/>
+  <polygon points="300,115 314,152 354,152 322,175 334,212 300,190 266,212 278,175 246,152 286,152" fill="#ffd166"/>
+  <rect x="195" y="385" width="74" height="115" rx="26" fill="#264673"/>
+  <rect x="195" y="378" width="74" height="22" rx="10" fill="#e63946"/>
+  <circle cx="232" cy="330" r="48" fill="#ffe0bd"/>
+  <path d="M184,322 Q232,265 280,322 Z" fill="#2b2d42"/>
+  <circle cx="217" cy="332" r="4.5" fill="#1d1e2c"/>
+  <circle cx="247" cy="332" r="4.5" fill="#1d1e2c"/>
+  <ellipse cx="206" cy="345" rx="7" ry="4" fill="#ff9ebb" opacity="0.6"/>
+  <ellipse cx="258" cy="345" rx="7" ry="4" fill="#ff9ebb" opacity="0.6"/>
+  <path d="M224,348 Q232,355 240,348" stroke="#c95b6c" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <rect x="330" y="392" width="76" height="108" rx="28" fill="#e63963"/>
+  <rect x="330" y="384" width="76" height="20" rx="10" fill="#fff8f0"/>
+  <circle cx="368" cy="336" r="46" fill="#ffe4c9"/>
+  <path d="M322,330 Q368,270 414,330 L418,370 Q368,358 318,370 Z" fill="#4a2c2a"/>
+  <path d="M332,296 Q368,242 404,296 Z" fill="#e63946"/>
+  <circle cx="368" cy="252" r="11" fill="#ffffff"/>
+  <circle cx="354" cy="338" r="4.5" fill="#1d1e2c"/>
+  <circle cx="382" cy="338" r="4.5" fill="#1d1e2c"/>
+  <ellipse cx="342" cy="350" rx="7" ry="4" fill="#ff9ebb" opacity="0.65"/>
+  <ellipse cx="394" cy="350" rx="7" ry="4" fill="#ff9ebb" opacity="0.65"/>
+  <path d="M361,353 Q368,360 375,353" stroke="#c95b6c" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M300,292 C288,274 264,284 274,306 L300,330 L326,306 C336,284 312,274 300,292 Z" fill="#ff6b8b"/>
+
+  <rect x="36" y="612" width="528" height="102" rx="22" fill="rgba(10,18,38,0.55)" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/>
+  <text x="300" y="658" text-anchor="middle" font-family="Georgia, serif" font-size="30" font-weight="bold" fill="#fff7e6">Anh &amp; Bé Ỉn</text>
+  <text x="300" y="694" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="20" fill="#dbeafe">Giáng Sinh Ấm Áp 25/12</text>
+</svg>

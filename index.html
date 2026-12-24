@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Giáng Sinh Cho Bé Ỉn 🎄❄️</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Dancing+Script:wght@600;700&family=Nunito:ital,wght@0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles/main.css?v=20261224j" />
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Nơi gắn canvas WebGL (chỉ 1 scene hoạt động tại 1 thời điểm) -->
+  <div id="scene-mount" aria-label="Không gian Giáng Sinh 3D"></div>
+
+  <!-- Nút bật/tắt nhạc góc trên phải -->
+  <button id="audio-toggle-btn" class="floating-icon-btn" type="button" title="Bật / tắt nhạc Giáng Sinh" aria-label="Bật hoặc tắt nhạc">
+    <span id="audio-icon">🔊</span>
+  </button>
+
+  <!-- ====================================================================== -->
+  <!-- 1. MÀN HÌNH CHÀO ĐẦU TIÊN (INTRO OVERLAY)                              -->
+  <!-- ====================================================================== -->
+  <section id="intro-overlay" class="overlay-screen active">
+    <div class="intro-snow-backdrop"></div>
+    <div class="intro-card">
+      <div class="intro-badge" id="intro-badge">Món quà đặc biệt mùa đông</div>
+      <h1 class="intro-title" id="intro-title">Giáng Sinh Cho Bé Ỉn</h1>
+      <p class="intro-subtitle" id="intro-subtitle">
+        Một khu rừng tuyết trắng và điều bất ngờ nhỏ anh chuẩn bị riêng cho bé ỉn ❄️🎄
+      </p>
+      <button id="start-journey-btn" class="primary-glow-btn" type="button">
+        Bắt đầu hành trình ❄️
+      </button>
+      <div class="intro-hint">
+        Mở loa để nghe nhạc Giáng Sinh nhé 🎵
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================== -->
+  <!-- 2. HUD TRANG 1: MAP TUYẾT 3D ĐI DẠO (Kiểu @panbap369)                   -->
+  <!-- ====================================================================== -->
+  <div id="scene1-hud" class="hud-layer hidden">
+    <!-- Bảng hướng dẫn góc trên trái -->
+    <div id="controls-panel" class="glass-panel controls-panel">
+      <div class="controls-header">
+        <span class="controls-title" id="s1-panel-title">Khu Rừng Tuyết Trắng</span>
+        <button id="toggle-controls-btn" class="mini-collapse-btn" type="button" title="Thu gọn / mở rộng">−</button>
+      </div>
+      <div id="controls-body" class="controls-body">
+        <div class="control-row"><kbd>W A S D</kbd> / <kbd>↑ ↓ ← →</kbd> Di chuyển</div>
+        <div class="control-row"><kbd>Shift</kbd> Chạy nhanh</div>
+        <div class="control-row"><kbd>Kéo chuột</kbd> Xoay góc nhìn &bull; <kbd>Cuộn</kbd> Zoom</div>
+        <div class="control-row"><kbd>Bấm ảnh</kbd> Xem kỷ niệm &bull; <kbd>E</kbd> Mở quà</div>
+      </div>
+    </div>
+
+    <!-- Lớp chứa bong bóng thoại 2D chiếu từ tọa độ 3D -->
+    <div id="speech-layer" class="speech-layer">
+      <div id="companion-anchor" class="char-anchor hidden">
+        <div id="companion-bubble" class="speech-bubble companion-bubble">
+          <span id="companion-bubble-text"></span>
+        </div>
+        <div id="companion-nametag" class="char-nametag">Sion</div>
+      </div>
+      <div id="player-nametag" class="char-nametag player-nametag hidden">Bé Ỉn 🐽</div>
+      <div id="s1-snowman-bubble" class="speech-bubble snowman-bubble-s1 hidden">
+        <span id="s1-snowman-bubble-text"></span>
+      </div>
+    </div>
+
+    <!-- Nút tương tác hộp quà ở góc dưới phải -->
+    <button id="gift-interact-btn" class="gift-interact-pill hidden" type="button">
+      🎁 Mở hộp quà (nhấn E hoặc chạm)
+    </button>
+
+    <!-- Joystick ảo cho điện thoại / màn hình cảm ứng -->
+    <div id="touch-joystick" class="touch-joystick" aria-hidden="true">
+      <div class="joystick-base">
+        <div id="joystick-knob" class="joystick-knob"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- 3. HIỆU ỨNG CHUYỂN CẢNH TỪ TRANG 1 -> TRANG 2                          -->
+  <!-- ====================================================================== -->
+  <div id="transition-overlay" class="transition-overlay hidden">
+    <div class="transition-burst"></div>
+    <div class="transition-text">Đang mở món quà bí mật cho bé ỉn... ✨</div>
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- 4. TRANG 2 - GIAI ĐOẠN A: MÀN HÌNH NHẬP MẬT MÃ (Kiểu @dr.gifter306)    -->
+  <!-- ====================================================================== -->
+  <section id="passcode-screen" class="passcode-screen hidden">
+    <canvas id="passcode-snow-canvas" class="passcode-snow-canvas"></canvas>
+
+    <div class="passcode-wrapper">
+      <h2 class="passcode-heading" id="passcode-heading">❄ MERRY CHRISTMAS ❄</h2>
+      <p class="passcode-sub" id="passcode-sub">Nhập mật mã đặc biệt của bé ỉn (4 số)</p>
+
+      <div id="passcode-card" class="passcode-card">
+        <!-- Ảnh chân dung khung nâu bên trái -->
+        <div class="passcode-photo-side">
+          <div class="wooden-frame">
+            <img id="passcode-photo-img" src="./pictures/%E1%BA%A3nh%20g%E1%BB%ADi%20b%C3%A9%20%E1%BB%89n%20%E1%BB%9F%20trang%20nh%E1%BA%ADp%20m%E1%BA%ADt%20kh%E1%BA%A9u.jpg" alt="Ảnh Giáng Sinh" />
+          </div>
+          <div class="photo-tag" id="passcode-photo-caption">Gửi Bé Ỉn ❄️</div>
+        </div>
+
+        <!-- Bàn phím số bên phải -->
+        <div class="passcode-pad-side">
+          <div class="pin-dots" id="pin-dots" aria-label="Ô hiển thị mật mã">
+            <span class="pin-dot"></span>
+            <span class="pin-dot"></span>
+            <span class="pin-dot"></span>
+            <span class="pin-dot"></span>
+          </div>
+          <div id="passcode-feedback" class="passcode-feedback">&nbsp;</div>
+
+          <div class="keypad-grid" id="keypad-grid">
+            <button type="button" class="key-btn" data-key="1">1</button>
+            <button type="button" class="key-btn" data-key="2">2</button>
+            <button type="button" class="key-btn" data-key="3">3</button>
+            <button type="button" class="key-btn" data-key="4">4</button>
+            <button type="button" class="key-btn" data-key="5">5</button>
+            <button type="button" class="key-btn" data-key="6">6</button>
+            <button type="button" class="key-btn" data-key="7">7</button>
+            <button type="button" class="key-btn" data-key="8">8</button>
+            <button type="button" class="key-btn" data-key="9">9</button>
+            <button type="button" class="key-btn key-action" data-key="clear">C</button>
+            <button type="button" class="key-btn" data-key="0">0</button>
+            <button type="button" class="key-btn key-action" data-key="back">⌫</button>
+          </div>
+        </div>
+      </div>
+
+      <button id="back-to-world-from-lock" class="subtle-link-btn" type="button">
+        ← Quay lại khu rừng tuyết
+      </button>
+    </div>
+  </section>
+
+  <!-- ====================================================================== -->
+  <!-- 5. TRANG 2 - GIAI ĐOẠN B: CHỮ VÀNG MERRY CHRISTMAS TRÊN NỀN SAO        -->
+  <!-- ====================================================================== -->
+  <div id="star-intro-overlay" class="star-intro-overlay hidden">
+    <div id="star-intro-text-box" class="star-intro-text-box hidden">
+      <h2 id="star-intro-title" class="star-intro-title">MERRY CHRISTMAS</h2>
+      <p id="star-intro-subtitle" class="star-intro-subtitle">
+        May your Christmas be filled with magic and joy
+      </p>
+    </div>
+    <button id="skip-star-intro-btn" class="skip-intro-btn" type="button">Tiếp tục →</button>
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- 6. TRANG 2 - GIAI ĐOẠN C: HUD CÂY THÔNG, NGƯỜI TUYẾT & MỞ QUÀ         -->
+  <!-- ====================================================================== -->
+  <div id="scene2-hud" class="hud-layer hidden">
+    <div class="s2-top-left">
+      <button id="back-to-world-btn" class="glass-pill-btn" type="button">
+        ← Quay lại map tuyết
+      </button>
+      <div id="gift-progress-badge" class="glass-pill-badge">
+        🎁 Đã mở <span id="gift-opened-count">0</span>/<span id="gift-total-count">4</span> hộp quà
+      </div>
+    </div>
+
+    <!-- Bong bóng thoại của người tuyết có nút đóng × như vid 2 -->
+    <div id="s2-speech-layer" class="speech-layer">
+      <div id="s2-snowman-bubble" class="s2-snowman-bubble hidden">
+        <span id="s2-snowman-text">Xin chào, người đặc biệt ❄️</span>
+        <button id="s2-snowman-close" class="bubble-close-btn" type="button" title="Đóng lời thoại">×</button>
+      </div>
+    </div>
+
+    <div id="s2-toast" class="s2-toast hidden"></div>
+
+    <div class="s2-bottom-hint">
+      Chạm vào từng hộp quà dưới gốc cây hoặc ảnh trên cây thông &bull; Kéo để xoay góc nhìn ✨
+    </div>
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- 6B. CHUYỂN CẢNH BAY VÀO HỘP QUÀ TO TỪ TRANG 2 -> TRANG 3               -->
+  <!-- ====================================================================== -->
+  <div id="portal-transition-overlay" class="portal-transition-overlay hidden">
+    <div class="portal-tunnel-glow"></div>
+    <div class="transition-text">Đang bay vào điều kỳ diệu cho Em bé Vân Anh... ✨</div>
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- 6C. TRANG 3: CÂY THÔNG HỒNG NỔ TUNG + TƯƠNG TÁC TAY & TRÁI TIM ĐẬP     -->
+  <!-- ====================================================================== -->
+  <div id="scene3-hud" class="hud-layer hidden">
+    <!-- Mở đầu kiểu @quynh.anh.ngx (bên phải cây thông hạt hồng-trắng) -->
+    <div id="s3-intro-text" class="s3-intro-text hidden">
+      <div id="s3-intro-title" class="s3-intro-title">Merry Christmas</div>
+      <div id="s3-intro-to" class="s3-intro-to">To: Em bé Vân Anh</div>
+      <div class="s3-intro-tap">Chạm màn hình để mở nhanh ✨</div>
+    </div>
+
+    <!-- Giao diện sau khi cây thông nổ tung -->
+    <div id="s3-interactive-hud" class="s3-interactive-hud hidden">
+      <button id="back-to-scene2-btn" class="glass-pill-btn s3-back-btn" type="button">
+        ← Quay lại cây thông
+      </button>
+
+      <h2 id="s3-header-title" class="s3-header-title">Merry Christmas</h2>
+
+      <!-- Chữ hiện khi ✊ Nắm tay tạo Trái Tim đập -->
+      <div id="s3-heart-caption" class="s3-heart-caption hidden">
+        <div id="s3-heart-title" class="s3-heart-title">MERRY CHRISTMAS</div>
+        <div id="s3-heart-sub" class="s3-heart-sub">Yêu em bé Vân Anh thật nhiều ❤️</div>
+      </div>
+
+      <!-- Chú thích ảnh Polaroid khi 👌 Chụm ngón phóng to -->
+      <div id="s3-pinch-caption" class="s3-pinch-caption hidden">
+        <div id="s3-pinch-title" class="s3-pinch-title"></div>
+        <div id="s3-pinch-text" class="s3-pinch-text"></div>
+      </div>
+
+      <!-- Khung Webcam PiP nhỏ góc dưới trái (hoặc nút bật lại nếu camera chưa kích hoạt) -->
+      <div id="s3-webcam-box" class="s3-webcam-box hidden">
+        <video id="s3-webcam-video" autoplay playsinline muted></video>
+        <canvas id="s3-webcam-overlay" width="200" height="150"></canvas>
+        <div id="s3-gesture-badge" class="s3-gesture-badge">🖐️ Xòe tay</div>
+      </div>
+
+      <button id="s3-camera-retry-btn" class="glass-pill-btn s3-camera-retry-btn hidden" type="button">
+        📷 Bật nhận diện tay
+      </button>
+
+      <div id="s3-bottom-subtitle" class="s3-bottom-subtitle">
+        Giáng sinh an lành nhé, em bé Vân Anh ✨
+      </div>
+
+      <!-- Thanh 4 nút dự phòng để vẫn đổi chế độ mượt dù không có webcam -->
+      <div id="s3-mode-bar" class="s3-mode-bar" role="group" aria-label="Chế độ tương tác">
+        <button type="button" class="s3-mode-btn active" data-s3-mode="open">🖐️ Mô hình</button>
+        <button type="button" class="s3-mode-btn" data-s3-mode="peace">✌️ Polaroid</button>
+        <button type="button" class="s3-mode-btn" data-s3-mode="pinch">👌 Phóng ảnh</button>
+        <button type="button" class="s3-mode-btn" data-s3-mode="fist">✊ Trái tim</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- 7. CÁC MODAL HIỂN THỊ THƯ, KỶ NIỆM VÀ PHÓNG TO ẢNH                     -->
+  <!-- ====================================================================== -->
+  <!-- Modal thư chúc chạy chữ (Hộp quà 1) -->
+  <div id="letter-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card letter-card">
+      <button class="modal-close-btn" data-close-modal="letter-modal" type="button" aria-label="Đóng">×</button>
+      <div class="modal-ornament">🎄 ❄️ 🎁</div>
+      <h3 id="letter-modal-title" class="modal-title">Gửi Bé Ỉn Của Anh</h3>
+      <div id="letter-modal-body" class="letter-body"></div>
+      <div id="letter-signature" class="letter-signature hidden"></div>
+      <div class="modal-actions">
+        <button id="letter-reveal-all-btn" class="secondary-pill-btn" type="button">Hiện hết thư</button>
+        <button class="primary-pill-btn" data-close-modal="letter-modal" type="button">Đóng lại ❤️
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal thẻ kỷ niệm (Hộp quà 2-4) -->
+  <div id="memory-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card memory-card">
+      <button class="modal-close-btn" data-close-modal="memory-modal" type="button" aria-label="Đóng">×</button>
+      <div class="memory-photo-frame">
+        <img id="memory-modal-img" src="" alt="Kỷ niệm Giáng Sinh" />
+      </div>
+      <h3 id="memory-modal-title" class="modal-title">Khoảnh Khắc Kỷ Niệm</h3>
+      <p id="memory-modal-text" class="memory-text"></p>
+      <div class="modal-actions">
+        <button class="primary-pill-btn" data-close-modal="memory-modal" type="button">Tiếp tục mở quà ✨</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox phóng to ảnh dọc lối đi (Trang 1) hoặc ảnh treo cây thông (Trang 2) -->
+  <div id="photo-lightbox" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card lightbox-card">
+      <button class="modal-close-btn" data-close-modal="photo-lightbox" type="button" aria-label="Đóng">×</button>
+      <div class="lightbox-frame">
+        <img id="lightbox-img" src="" alt="Ảnh kỷ niệm" />
+      </div>
+      <h3 id="lightbox-title" class="lightbox-title"></h3>
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <!-- Modal sân khấu Bó Hoa Tulip 3D ASCII (Hộp quà 4) -->
+  <div id="bouquet-modal" class="modal-backdrop bouquet-backdrop hidden" role="dialog" aria-modal="true" aria-label="Bó Hoa Tulip">
+    <div class="bouquet-stage">
+      <div class="bouquet-controls">
+        <button id="bouquet-replay-btn" class="bouquet-action-btn" type="button" title="Xem lại hiệu ứng nở hoa">↻ Xem lại</button>
+        <button class="modal-close-btn bouquet-close-btn" data-close-modal="bouquet-modal" type="button" aria-label="Đóng">×</button>
+      </div>
+      <canvas id="bouquet-canvas" class="bouquet-canvas" width="540" height="960"></canvas>
+      <div id="bouquet-finale-msg" class="bouquet-finale-msg hidden">I love you</div>
+      <div class="bouquet-drag-hint">Kéo để xoay 3D ✨</div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/app.js?v=20261224j"></script>
+</body>
+</html>

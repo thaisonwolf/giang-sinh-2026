@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="750" viewBox="0 0 600 750">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2e1042"/>
+      <stop offset="100%" stop-color="#6b215e"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="42%" r="50%">
+      <stop offset="0%" stop-color="#fda4af" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#fda4af" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="750" fill="url(#bg)"/>
+  <rect width="600" height="750" fill="url(#glow)"/>
+  <g opacity="0.85" fill="#ffffff">
+    <circle cx="84" cy="90" r="3"/>
+    <circle cx="168" cy="60" r="2"/>
+    <circle cx="432" cy="75" r="2.5"/>
+    <circle cx="516" cy="120" r="3.5"/>
+    <circle cx="108" cy="187" r="2"/>
+    <circle cx="491" cy="210" r="2.2"/>
+    <circle cx="300" cy="52" r="2.8"/>
+  </g>
+  
+      <ellipse cx="300" cy="540" rx="215" ry="44" fill="#f1f5f9"/>
+      <path d="M300,235 C250,165 145,205 185,295 L300,420 L415,295 C455,205 350,165 300,235 Z" fill="#fb7185"/>
+      <circle cx="245" cy="265" r="16" fill="rgba(255,255,255,0.45)"/>
+    
+  <rect x="36" y="612" width="528" height="102" rx="22" fill="rgba(10,18,38,0.55)" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/>
+  <text x="300" y="658" text-anchor="middle" font-family="Georgia, serif" font-size="30" font-weight="bold" fill="#fff7e6">Điều Ước Mùa Đông</text>
+  <text x="300" y="694" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="20" fill="#dbeafe">Mong bé ỉn luôn rạng rỡ</text>
+</svg>

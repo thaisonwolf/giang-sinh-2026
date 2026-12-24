@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="750" height="600" viewBox="0 0 750 600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#26143b"/>
+      <stop offset="100%" stop-color="#581c87"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="42%" r="50%">
+      <stop offset="0%" stop-color="#fde047" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#fde047" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="750" height="600" fill="url(#bg)"/>
+  <rect width="750" height="600" fill="url(#glow)"/>
+  <g opacity="0.85" fill="#ffffff">
+    <circle cx="105" cy="72" r="3"/>
+    <circle cx="210" cy="48" r="2"/>
+    <circle cx="540" cy="60" r="2.5"/>
+    <circle cx="645" cy="96" r="3.5"/>
+    <circle cx="135" cy="150" r="2"/>
+    <circle cx="615" cy="168" r="2.2"/>
+    <circle cx="375" cy="42" r="2.8"/>
+  </g>
+  
+      <ellipse cx="375" cy="420" rx="290" ry="40" fill="#eef6ff"/>
+      <polygon points="250,395 315,190 380,395" fill="#15803d"/>
+      <polygon points="370,395 445,165 520,395" fill="#166534"/>
+      <polygon points="445,130 455,155 482,155 460,170 468,195 445,180 422,195 430,170 408,155 435,155" fill="#facc15"/>
+      <circle cx="315" cy="158" r="16" fill="#facc15"/>
+    
+  <rect x="36" y="462" width="678" height="102" rx="22" fill="rgba(10,18,38,0.55)" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/>
+  <text x="375" y="508" text-anchor="middle" font-family="Georgia, serif" font-size="30" font-weight="bold" fill="#fff7e6">Khoảnh Khắc Kỷ Niệm 3</text>
+  <text x="375" y="544" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="20" fill="#dbeafe">Hẹn bé ỉn thật nhiều mùa Giáng Sinh nữa</text>
+</svg>

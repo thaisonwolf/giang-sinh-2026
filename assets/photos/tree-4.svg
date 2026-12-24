@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="750" viewBox="0 0 600 750">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2c1810"/>
+      <stop offset="100%" stop-color="#7c2d12"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="42%" r="50%">
+      <stop offset="0%" stop-color="#fdba74" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#fdba74" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="750" fill="url(#bg)"/>
+  <rect width="600" height="750" fill="url(#glow)"/>
+  <g opacity="0.85" fill="#ffffff">
+    <circle cx="84" cy="90" r="3"/>
+    <circle cx="168" cy="60" r="2"/>
+    <circle cx="432" cy="75" r="2.5"/>
+    <circle cx="516" cy="120" r="3.5"/>
+    <circle cx="108" cy="187" r="2"/>
+    <circle cx="491" cy="210" r="2.2"/>
+    <circle cx="300" cy="52" r="2.8"/>
+  </g>
+  
+      <path d="M230,260 Q300,165 370,260 L405,415 L195,415 Z" fill="#f59e0b"/>
+      <circle cx="300" cy="428" r="26" fill="#d97706"/>
+      <rect x="268" y="172" width="64" height="24" rx="12" fill="#ef4444"/>
+    
+  <rect x="36" y="612" width="528" height="102" rx="22" fill="rgba(10,18,38,0.55)" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/>
+  <text x="300" y="658" text-anchor="middle" font-family="Georgia, serif" font-size="30" font-weight="bold" fill="#fff7e6">Chuông Vàng Ngân Vang</text>
+  <text x="300" y="694" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="20" fill="#dbeafe">Đêm an lành bên nhau</text>
+</svg>
